@@ -1,0 +1,92 @@
+﻿##############################
+# Build output
+##############################
+bin/
+obj/
+out/
+Debug/
+Release/
+
+# Rider / Resharper / Cache
+.idea/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+##############################
+# Visual Studio generated files
+##############################
+.vs/
+*.cache/
+*.dbmdl
+*.tlog
+*.pdb
+
+# Auto-generated WPF files
+*.g.cs
+*.g.i.cs
+*.g.vb
+*.g.i.vb
+
+# Publish artifacts
+*.publish.xml
+PublishProfiles/
+
+##############################
+# User Specific Files
+##############################
+*.userprefs
+*.localhistory/
+*.user
+*.swp
+
+##############################
+# NuGet
+##############################
+*.nupkg
+**/packages/*
+!**/packages/build/
+.nuget/
+project.lock.json
+
+##############################
+# Logs / Temp
+##############################
+*.log
+*.tmp
+*.temp
+*.pid
+
+# Coverage / Test
+coverage/
+TestResults/
+*.coverage
+*.coveragexml
+
+##############################
+# Tools
+##############################
+# VS Code
+.vscode/
+
+# Rider plugin temp
+.ReSharper*/
+
+##############################
+# Auto-generated UI Framework Content
+##############################
+# XAML designer files
+*.designer.cs
+# .NET source gen cache
+Generated Files/
+
+##############################
+# OS junk files
+##############################
+.DS_Store
+Thumbs.db
+desktop.ini
+
+
+01_resources/*.*
