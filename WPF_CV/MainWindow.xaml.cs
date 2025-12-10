@@ -25,6 +25,7 @@ public partial class MainWindow : Window
     private string filePath = "../../../../01_resources/";
     private string[] Images;
     private string fileName;
+    private Mat currentImg;
     
     public MainWindow()
     {
@@ -32,6 +33,9 @@ public partial class MainWindow : Window
         SetComboBox();
     }
 
+    /// <summary>
+    /// 콤보박스 리스트 조회
+    /// </summary>
     private void SetComboBox()
     {
         // 이미지 콤보박스 세팅
@@ -84,6 +88,7 @@ public partial class MainWindow : Window
     }
 
 
+    // 드래그 기능
     private void Border_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
     {
         if (e.LeftButton == MouseButtonState.Pressed)
@@ -92,11 +97,12 @@ public partial class MainWindow : Window
         }
     }
     
+    // 실행버튼 클릭시
     private void RunClassButton_Click(object sender, RoutedEventArgs e)
     {
         try
         {
-            string si = ImageComboBox.Text;         
+            string si = ImageComboBox.Text;   
             string sc = ClassComboBox.Text;
             
             if (string.IsNullOrEmpty(si) || si.Equals("====")) {
@@ -108,21 +114,29 @@ public partial class MainWindow : Window
                 return;
             }
             
+            
             Type? t = Type.GetType($"WPF_CV.{ClassComboBox.Text}");
             object cl =  Activator.CreateInstance(t);
 
-            var img = t.GetMethod("Main").Invoke(cl, new object?[]{filePath+si});
+            Console.WriteLine($"width:{ImgBorder.ActualWidth}");
+            Console.WriteLine($"height:{ImgBorder.ActualHeight}");
+            ImgParam imgParam = new ImgParam(filePath + si, currentImg, ImgBorder.ActualWidth, ImgBorder.ActualHeight);
+            
+            var img = t.GetMethod("Main").Invoke(cl, new object?[]{imgParam});
 
             if (!(img is Mat))
             {
                 MessageBox.Show("이미지 형식이 맞지 않습니다.");
                 return;
             }
-
-            ImageView.Source = (img as Mat).ToBitmapSource();
+            
+           currentImg = (Mat)img; 
+            
+            ImageView.Source = currentImg.ToBitmapSource();
         }
         catch ( Exception ex )
         {
+            Console.WriteLine(ex);
             MessageBox.Show($"클래스 {ClassComboBox.ItemStringFormat} 실행 중 오류 : " + ex.Message);
         }
     }

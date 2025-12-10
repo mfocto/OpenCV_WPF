@@ -6,9 +6,9 @@ namespace WPF_CV;
 
 public class ImageShow : ImageBase
 {
-    public Mat Main(string filePath)
+    public Mat Main(ImgParam imgParam)
     {
-        var src = GetImage(filePath);
+        var src = GetImage(imgParam);
         return src;
     }
 }

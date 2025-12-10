@@ -92,6 +92,7 @@
 
                 <!-- 왼쪽: 이미지 영역 -->
                 <Border Grid.Column="0"
+                        x:Name="ImgBorder"
                         Background="#FF1B1E23"
                         CornerRadius="15"
                         Padding="10"
